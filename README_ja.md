@@ -371,6 +371,14 @@ sokudan serve --port 8000
 導入方法・各配信先の公開状況・リリース手順は
 [配信ガイド](https://github.com/hiroki-abe-58/sokudan/blob/main/docs/distribution.md)を参照してください。
 
+## Rust / Candle の組み込み推論（実験的）
+
+[`packages/rust`](packages/rust) で、Python や HTTP サーバーを起動せず、Rust アプリ内から
+CPU 推論できます。F32 / Q8_0 の自己完結 GGUF への変換、`include_bytes!` による
+モデルの実行ファイルへの埋め込み、Rig ツールのサンプルを含みます。
+[導入手順](docs/rust.md)と[検証記録](docs/rust-validation.md)を参照してください。
+Rust crate と GGUF モデルのレジストリ公開はまだ行っていません。
+
 ## Used by
 
 - 会計アプリの勘定科目の候補提示（PoC）: 購入内容の文から 1〜3 件の勘定科目候補を順位づけし、人が確認する。M1 Max で動作。[X のスレッド](https://x.com/t28k2/status/2104322335671206306)
