@@ -100,9 +100,25 @@ exit 0。Rig 0.44.0 の `PortableTool` で `route_inquiry` を呼び、
 `otool -L` では `libiconv.2.dylib` と `libSystem.B.dylib` のみで、Python / libtorch の
 共有ライブラリ依存はありませんでした。
 
+## Windowsでの追加検証
+
+Windows x64 / MSVC / Rust 1.96.0 でも、同じ実装コミット `c43d1aa` の
+型チェック・lint・全10テスト・releaseビルド・F32 golden検証・Rig呼び出し・
+モデル内蔵exeの単体起動を確認しました。Rustソースの修正は不要でした。
+コマンドと実測値は [Windows実機検証記録](rust-validation-windows.md) を参照してください。
+
+Windowsでの300件の正解数（choice / score / bool）は、F32が264 / 245 / 234、
+Q8_0が262 / 243 / 233でした。F32の集計値はMacと一致しますが、Q8_0は異なります。
+各環境で変換したGGUFを使った比較のため、量子化時と推論時の差の原因は切り分けていません。
+集計値の一致だけで、個々の入力の予測が環境間で一致するとは判断できません。
+
+Windowsのexeは `VCRUNTIME140.dll` とWindows/UCRTに依存します。
+モデルファイルなしの起動は確認済みですが、MSVCランタイムのない新規Windows環境と
+ネットワーク遮断状態での試験は未実施です。
+
 ## 未確認の範囲
 
-Windows / Linux の実機ではまだ実行していません。
+Linuxの実機ではまだ実行していません。
 3 OS の型チェック・lint・単体テストの CI を追加していますが、この記録時点では未実行です。
-Windows `.exe` の実行確認、公開 GGUF の配布、crates.io 公開、GPU 対応は含みません。
+公開 GGUF の配布、crates.io 公開、GPU 対応は含みません。
 CPU 時間は他のビルド・検証と同時に測っているため、速度比較の根拠には使いません。

@@ -23,12 +23,15 @@ llama.cpp / Ollama / 汎用 GGUF ローダーでそのまま動くという意�
 既存 Python 版との数値一致を優先する場合は **F32** を使ってください。
 Q8_0 は配布サイズを抑えるための実験的な選択肢です。確率や判定は変わり得るため、
 [量子化の検証結果](rust-validation.md)と実際の用途での評価を確認してください。
+WindowsとMacでそれぞれ変換・推論したQ8_0にも判定の差があり、原因は未特定です。
 
 ## モデルの準備（オンラインで一度だけ）
 
 Rust と Cargo を用意します。今回の検証は Rust 1.96.0、Candle 0.11.1、
 Rig サンプルは Rig 0.44.0 です。ライブラリ自体は Rig に依存せず、`rig` feature は
 サンプルをビルドするときだけ必要です。
+固定したRig 0.44.0にはRust 1.95.0以上が必要です。WindowsのRust 1.92.0では
+全featureのcheckが失敗し、`cargo +1.96.0 ...` で検証しました。
 
 次のコマンドはリポジトリのルートで実行します。[Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)
 の `hf` は取得時のみ使用します。既にローカルにファイルがあれば再取得不要です。
@@ -124,6 +127,10 @@ cargo build --release --locked --manifest-path packages/rust/examples/embedded/C
 ```
 
 Windows の exe は Windows 用の Rust ツールチェーンでビルドします。
+Windows x64 / MSVCで、モデルファイルを置かずにexeだけで起動できることを
+[実機確認済み](rust-validation-windows.md)です。ただし生成したexeは
+`VCRUNTIME140.dll` とWindows/UCRTに依存するため、互換性のあるMSVCランタイムが必要です。
+ランタイム未導入の新規Windows環境と、ネットワーク遮断状態での試験は未実施です。
 モデルのサイズだけ実行ファイルも大きくなります。`from_gguf_bytes` はゼロコピーではなく、
 Candle の重み領域へロードします。モデル更新時に exe を作り直したくない場合は、
 exe と GGUF を同じ配布物にまとめて `from_gguf` で読み込んでください。
