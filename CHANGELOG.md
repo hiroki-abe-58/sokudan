@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Rust / Candle（実験的）: `packages/rust` にサーバー不要の CPU 推論を追加。F32 / Q8_0 の自己完結 GGUF への変換・読み込み、モデルのバイナリ埋め込み、Rig ツールの実行例を含む。Python の元モデル・API は変更なし。導入は `docs/rust.md`、実測と未確認事項は `docs/rust-validation.md`。crates.io / GGUF モデルの公開リリースは未実施。
 - ドキュメント: `docs/mlx.md` / `docs/mlx_ja.md` に、静かな状態で 3 backend を交互に測った速度の節を追加（M1 Max、PyPI の 0.3.0、mlx 0.32.3、torch 2.14.1）。README / README_ja のインストールの節に 1 行。
 
 ## v0.3.0 — 2026-09-29 / パッケージ 0.3.0

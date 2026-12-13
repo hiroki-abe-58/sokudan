@@ -1,0 +1,44 @@
+{
+  "states": 300,
+  "calibrated": false,
+  "models": [
+    {
+      "file": "sokudan-f32.gguf",
+      "bytes": 1265189312,
+      "choice_accuracy": 0.88,
+      "score_accuracy": 0.8166666666666667,
+      "bool_accuracy": 0.78,
+      "score_rps": 0.07450947919772379,
+      "seconds": 312.2686741999994
+    },
+    {
+      "file": "sokudan-q8_0.gguf",
+      "bytes": 341131712,
+      "choice_accuracy": 0.8733333333333333,
+      "score_accuracy": 0.81,
+      "bool_accuracy": 0.7766666666666666,
+      "score_rps": 0.0745700746396195,
+      "seconds": 280.2285144000002
+    }
+  ],
+  "question_order": [
+    "department",
+    "urgency",
+    "churn"
+  ],
+  "argmax_changes": [
+    2,
+    2,
+    3
+  ],
+  "max_probability_delta": [
+    0.1597154140472412,
+    0.06591218709945679,
+    0.1690167784690857
+  ],
+  "mean_probability_delta": [
+    0.0020614305918085544,
+    0.006129877463067204,
+    0.005529255938793843
+  ]
+}

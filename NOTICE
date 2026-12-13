@@ -16,3 +16,7 @@ sokudan/backends/mlx/modernbert.py is taken unmodified from laya-mlx 0.2.0
 laya_mlx/model.py lines 13-154), Copyright 2026 laya-mlx contributors,
 licensed under the Apache License, Version 2.0. laya-mlx's own NOTICE states that
 its network follows the ModernBERT architecture in Hugging Face Transformers.
+
+packages/rust/src/model.rs ports that encoder's inference layout to Rust/Candle,
+with sokudan's own decision heads and quantized weight loading. The Rust port
+is modified code, not an unmodified copy of laya-mlx.

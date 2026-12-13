@@ -124,6 +124,14 @@ as a TypeScript HTTP SDK and CLI launcher, through our Homebrew tap and Windows 
 [distribution guide](https://github.com/hiroki-abe-58/sokudan/blob/main/docs/distribution.md)
 for setup, publication status and release steps.
 
+## Rust / Candle (experimental)
+
+[`packages/rust`](packages/rust) runs sokudan directly inside a Rust application on the CPU,
+without Python or an HTTP server. It includes a self-contained GGUF exporter (F32 / Q8_0),
+loading from `include_bytes!` for a single executable, and a Rig tool example.
+See the [integration guide](docs/rust.md) and [validation record](docs/rust-validation.md).
+The Rust crate and GGUF bundles have not been published to a package/model registry.
+
 ## Used by
 
 - Expense account suggestion in an accounting app (PoC): given a purchase description, sokudan ranks 1–3 candidate accounts for a human to confirm, running on an M1 Max. [Thread on X](https://x.com/t28k2/status/2104322335671206306)

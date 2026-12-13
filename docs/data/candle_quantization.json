@@ -1,0 +1,50 @@
+{
+  "states": 300,
+  "calibrated": false,
+  "models": [
+    {
+      "file": "runs/candle/sokudan-f32.gguf",
+      "bytes": 1265189248,
+      "choice_accuracy": 0.88,
+      "score_accuracy": 0.8166666666666667,
+      "bool_accuracy": 0.78,
+      "score_rps": 0.07450944040823702,
+      "seconds": 354.0017898460008
+    },
+    {
+      "file": "runs/candle/sokudan-q8_0.gguf",
+      "bytes": 341131648,
+      "choice_accuracy": 0.8766666666666667,
+      "score_accuracy": 0.81,
+      "bool_accuracy": 0.7733333333333333,
+      "score_rps": 0.07466879077828387,
+      "seconds": 259.03399332799995
+    }
+  ],
+  "question_order": [
+    "department",
+    "urgency",
+    "churn"
+  ],
+  "argmax_changes": [
+    1,
+    2,
+    2
+  ],
+  "max_probability_delta": [
+    0.05389907956123352,
+    0.03365468978881836,
+    0.11587679386138916
+  ],
+  "mean_probability_delta": [
+    0.0009571999061639265,
+    0.0032489997610617967,
+    0.003271540548109139
+  ],
+  "validation_date": "2026-12-13",
+  "platform": "macOS 15.6.1 arm64",
+  "rayon_num_threads": 4,
+  "benchmark": "data/bench_ja.jsonl",
+  "source_model_sha256": "8750a833b3faa537a39709b8377b82a096286f040d78bb1915b82d9d101b5965",
+  "timing_note": "Concurrent builds and checks were running. Timings are not an isolated speed benchmark."
+}
